@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clacnez — Best Accounting Software for SMBs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Gradient backgrounds */
+    .gradient-hero {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 25%, #f5f3ff 50%, #fdf2f8 75%, #eef2ff 100%);
+    }
+    .gradient-cta {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 40%, #6366f1 70%, #818cf8 100%);
+    }
+    .gradient-card {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes slideRight {
+      0% { opacity: 0; transform: translateX(-40px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideLeft {
+      0% { opacity: 0; transform: translateX(40px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.05); }
+    }
+    @keyframes countUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .animate-fade-up { animation: fadeUp 0.8s ease-out forwards; }
+    .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+    .animate-slide-right { animation: slideRight 0.8s ease-out forwards; }
+    .animate-slide-left { animation: slideLeft 0.8s ease-out forwards; }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-pulse-soft { animation: pulse-soft 4s ease-in-out infinite; }
+
+    .delay-100 { animation-delay: 100ms; }
+    .delay-200 { animation-delay: 200ms; }
+    .delay-300 { animation-delay: 300ms; }
+    .delay-400 { animation-delay: 400ms; }
+    .delay-500 { animation-delay: 500ms; }
+    .delay-600 { animation-delay: 600ms; }
+    .delay-700 { animation-delay: 700ms; }
+    .delay-800 { animation-delay: 800ms; }
+
+    .scroll-hidden {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .scroll-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .scroll-hidden-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .scroll-visible-left {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .scroll-hidden-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .scroll-visible-right {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Dashboard mockup */
+    .dashboard-mockup {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 40px 80px -20px rgba(99, 102, 241, 0.2), 0 20px 40px -10px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .dashboard-bar {
+      height: 36px;
+      background: #f8fafc;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 6px;
+    }
+    .dashboard-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+
+    /* Feature card hover */
+    .feature-card {
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -12px rgba(99, 102, 241, 0.15), 0 8px 16px -8px rgba(0,0,0,0.06);
+    }
+    .feature-card:hover .feature-icon {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    }
+    .feature-card:hover .feature-icon iconify-icon {
+      color: white !important;
+    }
+    .feature-icon {
+      transition: all 0.4s ease;
+    }
+
+    /* Why choose card */
+    .why-card {
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -8px rgba(99, 102, 241, 0.12);
+    }
+
+    /* Nav blur */
+    .nav-blur {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Button styles */
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: white;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #4338ca, #4f46e5);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -4px rgba(79, 70, 229, 0.4);
+    }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-secondary {
+      border: 1.5px solid #e0e7ff;
+      color: #4338ca;
+      background: white;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      border-color: #c7d2fe;
+      background: #f5f3ff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px -2px rgba(99, 102, 241, 0.1);
+    }
+
+    .btn-white {
+      background: white;
+      color: #4338ca;
+      transition: all 0.3s ease;
+    }
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -4px rgba(255,255,255,0.3);
+      background: #f5f3ff;
+    }
+
+    /* Pricing card shimmer */
+    .pricing-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    /* Nav link underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+      border-radius: 1px;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateY(-100%);
+      transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .mobile-menu.open {
+      transform: translateY(0);
+    }
+
+    /* Decorative blobs */
+    .blob-1 {
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .blob-2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.06) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Footer link */
+    .footer-link {
+      transition: all 0.2s ease;
+    }
+    .footer-link:hover {
+      color: #c7d2fe;
+    }
+
+    /* Toast notification */
+    .toast {
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="antialiased text-gray-900">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-blur bg-white/80 border-b border-transparent transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-[72px]">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-md shadow-brand-500/20 group-hover:shadow-brand-500/40 transition-shadow">
+            <iconify-icon icon="solar:calculator-bold" class="text-white text-lg"></iconify-icon>
+          </div>
+          <span class="font-display font-800 text-xl tracking-tight text-gray-900">Clacnez</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#about" class="nav-link text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">About</a>
+          <a href="#pricing" class="nav-link text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Pricing</a>
+          <a href="#contact" class="nav-link text-sm font-medium text-gray-600 hover:text-brand-600 transition-colors">Contact</a>
+        </div>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <button onclick="showToast('Sign in page coming soon!', 'info')" class="btn-secondary px-5 py-2.5 rounded-xl text-sm font-semibold">
+            Sign In
+          </button>
+          <button onclick="showToast('Registration opening soon!', 'success')" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold">
+            <span>Register</span>
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="menu-toggle" class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 transition-colors" onclick="toggleMobileMenu()">
+          <iconify-icon id="menu-icon" icon="solar:hamburger-menu-linear" class="text-xl text-gray-700"></iconify-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu md:hidden absolute top-full left-0 right-0 bg-white/95 nav-blur border-t border-gray-100 shadow-xl shadow-gray-200/30">
+      <div class="px-6 py-6 flex flex-col gap-1">
+        <a href="#about" onclick="toggleMobileMenu()" class="py-3 px-4 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">About</a>
+        <a href="#pricing" onclick="toggleMobileMenu()" class="py-3 px-4 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">Pricing</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="py-3 px-4 rounded-xl text-sm font-medium text-gray-700 hover:bg-brand-50 hover:text-brand-600 transition-colors">Contact</a>
+        <hr class="my-3 border-gray-100">
+        <button onclick="showToast('Sign in page coming soon!', 'info'); toggleMobileMenu();" class="py-3 px-4 rounded-xl text-sm font-semibold text-brand-600 hover:bg-brand-50 transition-colors text-left">Sign In</button>
+        <button onclick="showToast('Registration opening soon!', 'success'); toggleMobileMenu();" class="btn-primary py-3 px-4 rounded-xl text-sm font-semibold text-center mt-1">
+          <span>Register</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="gradient-hero relative pt-28 lg:pt-36 pb-16 lg:pb-24 overflow-hidden">
+    <!-- Decorative elements -->
+    <div class="blob-1 -top-40 -right-40 animate-pulse-soft"></div>
+    <div class="blob-2 bottom-0 -left-32 animate-pulse-soft" style="animation-delay: 2s;"></div>
+    <div class="absolute top-32 left-[15%] w-2 h-2 rounded-full bg-brand-300/50 animate-pulse-soft"></div>
+    <div class="absolute top-48 right-[20%] w-3 h-3 rounded-full bg-purple-300/40 animate-pulse-soft" style="animation-delay:1s;"></div>
+    <div class="absolute bottom-32 left-[30%] w-2 h-2 rounded-full bg-brand-400/30 animate-pulse-soft" style="animation-delay:3s;"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Left Content -->
+        <div class="max-w-xl">
+          <div class="animate-fade-up opacity-0" style="animation-delay: 100ms;">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100/80 border border-brand-200/50 mb-6">
+              <iconify-icon icon="solar:star-bold" class="text-brand-500 text-xs"></iconify-icon>
+              <span class="text-xs font-semibold text-brand-700 tracking-wide">TRUSTED BY 2,000+ BUSINESSES</span>
+            </div>
+          </div>
+
+          <h1 class="animate-fade-up opacity-0 delay-200 font-display font-800 text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] tracking-tight text-gray-900 mb-6">
+            Best Accounting Software For
+            <span class="gradient-text"> Small And Medium Business</span>
+          </h1>
+
+          <p class="animate-fade-up opacity-0 delay-300 text-base lg:text-lg text-gray-500 leading-relaxed mb-8 max-w-lg">
+            Streamline your financial operations with user-friendly tools, real-time insights, tax report generation, multi-currency support and more — all at unbeatable value.
+          </p>
+
+          <div class="animate-fade-up opacity-0 delay-400 flex flex-wrap gap-4 mb-6">
+            <button onclick="showToast('Free trial activated! Check your email.', 'success')" class="btn-primary px-7 py-3.5 rounded-2xl text-sm font-bold tracking-wide">
+              <span class="flex items-center gap-2">
+                Start Free Trial
+                <iconify-icon icon="solar:arrow-right-linear" class="text-base"></iconify-icon>
+              </span>
+            </button>
+            <a href="#pricing" class="btn-secondary px-7 py-3.5 rounded-2xl text-sm font-bold tracking-wide flex items-center gap-2">
+              View Pricing
+            </a>
+          </div>
+
+          <p class="animate-fade-up opacity-0 delay-500 flex items-center gap-2 text-xs text-gray-400 font-medium">
+            <iconify-icon icon="solar:shield-check-linear" class="text-brand-400 text-sm"></iconify-icon>
+            No Credit Card Needed &bull; 30 Days Free Trial
+          </p>
+        </div>
+
+        <!-- Right Dashboard Mockup -->
+        <div class="animate-slide-left opacity-0 delay-500 relative" style="perspective: 1000px;">
+          <div class="dashboard-mockup animate-float relative z-10">
+            <!-- Browser bar -->
+            <div class="dashboard-bar">
+              <div class="dashboard-dot bg-red-400"></div>
+              <div class="dashboard-dot bg-yellow-400"></div>
+              <div class="dashboard-dot bg-green-400"></div>
+              <div class="ml-4 flex-1 h-6 bg-gray-100 rounded-md flex items-center px-3">
+                <iconify-icon icon="solar:lock-linear" class="text-gray-400 text-[10px] mr-1.5"></iconify-icon>
+                <span class="text-[11px] text-gray-400 font-medium">app.clacnez.com/dashboard</span>
+              </div>
+            </div>
+            <!-- Dashboard content -->
+            <div class="p-4 lg:p-5 bg-gray-50/50">
+              <!-- Top stats row -->
+              <div class="grid grid-cols-3 gap-3 mb-4">
+                <div class="bg-white rounded-xl p-3 border border-gray-100">
+                  <p class="text-[10px] text-gray-400 font-medium mb-1">Total Revenue</p>
+                  <p class="text-sm font-bold text-gray-900">$124,562</p>
+                  <p class="text-[10px] text-green-500 font-semibold mt-0.5">↑ 12.5%</p>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-gray-100">
+                  <p class="text-[10px] text-gray-400 font-medium mb-1">Expenses</p>
+                  <p class="text-sm font-bold text-gray-900">$43,281</p>
+                  <p class="text-[10px] text-red-400 font-semibold mt-0.5">↑ 3.2%</p>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-gray-100">
+                  <p class="text-[10px] text-gray-400 font-medium mb-1">Net Profit</p>
+                  <p class="text-sm font-bold text-brand-600">$81,281</p>
+                  <p class="text-[10px] text-green-500 font-semibold mt-0.5">↑ 18.7%</p>
+                </div>
+              </div>
+              <!-- Chart area -->
+              <div class="bg-white rounded-xl p-4 border border-gray-100 mb-4">
+                <div class="flex items-center justify-between mb-4">
+                  <p class="text-xs font-semibold text-gray-700">Revenue Overview</p>
+                  <div class="flex gap-1">
+                    <span class="text-[10px] px-2 py-0.5 rounded-md bg-brand-50 text-brand-600 font-semibold">Monthly</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-md text-gray-400 font-medium">Yearly</span>
+                  </div>
+                </div>
+                <!-- SVG Chart -->
+                <svg viewBox="0 0 400 120" class="w-full h-auto">
+                  <defs>
+                    <linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" style="stop-color:#6366f1;stop-opacity:0.15"/>
+                      <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0"/>
+                    </linearGradient>
+                    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" style="stop-color:#6366f1"/>
+                      <stop offset="100%" style="stop-color:#8b5cf6"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,90 Q40,85 80,75 T160,60 T240,45 T320,35 T400,20 L400,120 L0,120 Z" fill="url(#chartGrad)"/>
+                  <path d="M0,90 Q40,85 80,75 T160,60 T240,45 T320,35 T400,20" fill="none" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="400" cy="20" r="4" fill="#6366f1"/>
+                  <circle cx="400" cy="20" r="7" fill="#6366f1" opacity="0.2"/>
+                  <!-- X axis labels -->
+                  <text x="0" y="115" fill="#9ca3af" font-size="9" font-family="Inter">Jan</text>
+                  <text x="75" y="115" fill="#9ca3af" font-size="9" font-family="Inter">Mar</text>
+                  <text x="155" y="115" fill="#9ca3af" font-size="9" font-family="Inter">May</text>
+                  <text x="235" y="115" fill="#9ca3af" font-size="9" font-family="Inter">Jul</text>
+                  <text x="315" y="115" fill="#9ca3af" font-size="9" font-family="Inter">Sep</text>
+                  <text x="375" y="115" fill="#9ca3af" font-size="9" font-family="Inter">Nov</text>
+                </svg>
+              </div>
+              <!-- Bottom row -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-white rounded-xl p-3 border border-gray-100">
+                  <p class="text-[10px] text-gray-400 font-medium mb-2">Recent Transactions</p>
+                  <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-lg bg-green-50 flex items-center justify-center">
+                        <iconify-icon icon="solar:arrow-down-linear" class="text-green-500 text-[10px]"></iconify-icon>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <p class="text-[10px] font-semibold text-gray-700 truncate">Payment received</p>
+                        <p class="text-[9px] text-gray-400">Today</p>
+                      </div>
+                      <span class="text-[10px] font-bold text-green-600">+$2,400</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <div class="w-6 h-6 rounded-lg bg-red-50 flex items-center justify-center">
+                        <iconify-icon icon="solar:arrow-up-linear" class="text-red-400 text-[10px]"></iconify-icon>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <p class="text-[10px] font-semibold text-gray-700 truncate">Office supplies</p>
+                        <p class="text-[9px] text-gray-400">Yesterday</p>
+                      </div>
+                      <span class="text-[10px] font-bold text-red-400">-$350</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-gray-100">
+                  <p class="text-[10px] text-gray-400 font-medium mb-2">Expense Breakdown</p>
+                  <div class="flex items-center justify-center h-[60px]">
+                    <svg viewBox="0 0 80 80" class="w-14 h-14">
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="#6366f1" stroke-width="8" stroke-dasharray="70 131" stroke-dashoffset="0" transform="rotate(-90 40 40)"/>
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="#8b5cf6" stroke-width="8" stroke-dasharray="40 161" stroke-dashoffset="-70" transform="rotate(-90 40 40)"/>
+                      <circle cx="40" cy="40" r="32" fill="none" stroke="#c7d2fe" stroke-width="8" stroke-dasharray="20 181" stroke-dashoffset="-110" transform="rotate(-90 40 40)"/>
+                    </svg>
+                  </div>
+                  <div class="flex justify-center gap-3 mt-1">
+                    <span class="flex items-center gap-1 text-[9px] text-gray-500"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>Ops</span>
+                    <span class="flex items-center gap-1 text-[9px] text-gray-500"><span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>Salary</span>
+                    <span class="flex items-center gap-1 text-[9px] text-gray-500"><span class="w-1.5 h-1.5 rounded-full bg-brand-200"></span>Other</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Floating badge -->
+          <div class="absolute -left-4 top-1/3 bg-white rounded-2xl shadow-lg shadow-brand-500/10 border border-gray-100 px-4 py-3 z-20 animate-float" style="animation-delay: 1s;">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-green-50 flex items-center justify-center">
+                <iconify-icon icon="solar:check-circle-bold" class="text-green-500 text-lg"></iconify-icon>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold text-gray-800">Tax Filed!</p>
+                <p class="text-[9px] text-gray-400">GST Q4 2024</p>
+              </div>
+            </div>
+          </div>
+          <!-- Floating badge right -->
+          <div class="absolute -right-2 bottom-1/4 bg-white rounded-2xl shadow-lg shadow-purple-500/10 border border-gray-100 px-4 py-3 z-20 animate-float hidden lg:block" style="animation-delay: 2.5s;">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-purple-50 flex items-center justify-center">
+                <iconify-icon icon="solar:magic-stick-3-bold" class="text-purple-500 text-lg"></iconify-icon>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold text-gray-800">AI Insight</p>
+                <p class="text-[9px] text-gray-400">Save $4.2K next month</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Highlight Section -->
+  <section id="pricing" class="py-20 lg:py-28 bg-white relative overflow-hidden">
+    <div class="blob-2 top-0 right-0 animate-pulse-soft" style="animation-delay: 1s;"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="scroll-hidden text-center mb-14">
+        <h2 class="font-display font-800 text-3xl sm:text-4xl lg:text-5xl tracking-tight text-gray-900 mb-4">
+          Simplify Your Accounting with <span class="gradient-text">Clacnez</span>
+        </h2>
+        <p class="text-gray-500 text-base lg:text-lg max-w-xl mx-auto">One plan, everything you need. No hidden fees, no surprises.</p>
+      </div>
+
+      <div class="scroll-hidden max-w-md mx-auto" style="transition-delay: 200ms;">
+        <div class="pricing-shimmer gradient-card rounded-3xl p-8 lg:p-10 text-white relative shadow-2xl shadow-brand-500/25">
+          <!-- Decorative -->
+          <div class="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+          <div class="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 mb-6">
+              <iconify-icon icon="solar:star-bold" class="text-yellow-300 text-xs"></iconify-icon>
+              <span class="text-[11px] font-bold tracking-wide">MOST POPULAR</span>
+            </div>
+
+            <div class="mb-6">
+              <div class="flex items-baseline gap-1 mb-2">
+                <span class="text-5xl lg:text-6xl font-display font-800">SGD 19</span>
+                <span class="text-lg text-white/70 font-medium">/month</span>
+              </div>
+              <p class="text-sm text-white/60">Billed annually. SGD 23/month billed monthly.</p>
+            </div>
+
+            <div class="space-y-3 mb-8">
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="solar:check-circle-bold" class="text-white/90 text-lg flex-shrink-0"></iconify-icon>
+                <span class="text-sm text-white/90">Unlimited invoices & bills</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="solar:check-circle-bold" class="text-white/90 text-lg flex-shrink-0"></iconify-icon>
+                <span class="text-sm text-white/90">Multi-currency support</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="solar:check-circle-bold" class="text-white/90 text-lg flex-shrink-0"></iconify-icon>
+                <span class="text-sm text-white/90">AI-powered insights</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="solar:check-circle-bold" class="text-white/90 text-lg flex-shrink-0"></iconify-icon>
+                <span class="text-sm text-white/90">Automated tax filing</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <iconify-icon icon="solar:check-circle-bold" class="text-white/90 text-lg flex-shrink-0"></iconify-icon>
+                <span class="text-sm text-white/90">Priority customer support</span>
+              </div>
+            </div>
+
+            <button onclick="showToast('Redirecting to registration...', 'success')" class="w-full bg-white text-brand-700 font-bold text-sm py-4 rounded-2xl hover:bg-brand-50 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/10">
+              Get Started — 30 Days Free
+            </button>
+
+            <p class="text-center text-[11px] text-white/40 mt-4">No credit card required • Cancel anytime</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="about" class="py-20 lg:py-28 bg-gray-50/70 relative overflow-hidden">
+    <div class="blob-1 -bottom-60 -left-60 animate-pulse-soft" style="animation-delay: 2s;"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="scroll-hidden text-center mb-14 lg:mb-16">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100/80 border border-brand-200/50 mb-5">
+          <iconify-icon icon="solar:widget-2-bold" class="text-brand-500 text-xs"></iconify-icon>
+          <span class="text-xs font-semibold text-brand-700 tracking-wide">FEATURES</span>
+        </div>
+        <h2 class="font-display font-800 text-3xl sm:text-4xl lg:text-5xl tracking-tight text-gray-900 mb-4">
+          What Clacnez Offers to You!
+        </h2>
+        <p class="text-gray-500 text-base lg:text-lg max-w-xl mx-auto">Everything you need to manage your business finances efficiently and make smarter decisions.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="scroll-hidden feature-card bg-white rounded-2xl p-7 border border-gray-100" style="transition-delay: 100ms;">
+          <div class="feature-icon w-12 h-12 rounded-2xl bg-brand-50 border border-brand-100 flex items-center justify-center mb-5">
+            <iconify-icon icon="solar:globe-linear" class="text-brand-500 text-2xl"></iconify-icon>
+          </div>
+          <h3 class="font-display font-700 text-lg text-gray-900 mb-2">Multi Currency</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Accept payments and manage accounts in over 50 currencies with real-time exchange rate conversion.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="scroll-hidden feature-card bg-white rounded-2xl p-7 border border-gray-100" style="transition-delay: 200ms;">
+          <div class="feature-icon w-12 h-12 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center mb-5">
+            <iconify-icon icon="solar:magic-stick-3-linear" class="text-purple-500 text-2xl"></iconify-icon>
+          </div>
+          <h3 class="font-display font-700 text-lg text-gray-900 mb-2">AI Assistant</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Get intelligent financial recommendations, anomaly detection, and automated categorization powered by AI.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="scroll-hidden feature-card bg-white rounded-2xl p-7 border border-gray-100" style="transition-delay: 300ms;">
+          <div class="feature-icon w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mb-5">
+            <iconify-icon icon="solar:chart-2-linear" class="text-blue-500 text-2xl"></iconify-icon>
+          </div>
+          <h3 class="font-display font-700 text-lg text-gray-900 mb-2">Real-time Analytics</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Monitor cash flow, profit margins, and key metrics with interactive dashboards updated in real-time.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="scroll-hidden feature-card bg-white rounded-2xl p-7 border border-gray-100" style="transition-delay: 400ms;">
+          <div class="feature-icon w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center mb-5">
+            <iconify-icon icon="solar:wallet-money-linear" class="text-emerald-500 text-2xl"></iconify-icon>
+          </div>
+          <h3 class="font-display font-700 text-lg text-gray-900 mb-2">Expense Tracking</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Snap receipts, auto-categorize expenses, and set budget limits to keep your spending in check.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="scroll-hidden feature-card bg-white rounded-2xl p-7 border border-gray-100" style="transition-delay: 500ms;">
+          <div class="feature-icon w-12 h-12 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center mb-5">
+            <iconify-icon icon="solar:document-text-linear" class="text-amber-500 text-2xl"></iconify-icon>
+          </div>
+          <h3 class="font-display font-700 text-lg text-gray-900 mb-2">Automated Reporting</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Generate P&L statements, balance sheets, and cash flow reports automatically on any schedule.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="scroll-hidden feature-card bg-white rounded-2xl p-7 border border-gray-100" style="transition-delay: 600ms;">
+          <div class="feature-icon w-12 h-12 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center mb-5">
+            <iconify-icon icon="solar:clipboard-check-linear" class="text-rose-500 text-2xl"></iconify-icon>
+          </div>
+          <h3 class="font-display font-700 text-lg text-gray-900 mb-2">Tax Filing</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Auto-calculate GST, generate tax reports, and file directly to IRAS with compliant formats.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="py-20 lg:py-28 bg-white relative overflow-hidden">
+    <div class="blob-2 -top-40 right-0 animate-pulse-soft"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="scroll-hidden text-center mb-14 lg:mb-16">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100/80 border border-brand-200/50 mb-5">
+          <iconify-icon icon="solar:medal-star-bold" class="text-brand-500 text-xs"></iconify-icon>
+          <span class="text-xs font-semibold text-brand-700 tracking-wide">WHY CLACNEZ</span>
+        </div>
+        <h2 class="font-display font-800 text-3xl sm:text-4xl lg:text-5xl tracking-tight text-gray-900 mb-4">
+          Why Choose <span class="gradient-text">Clacnez?</span>
+        </h2>
+        <p class="text-gray-500 text-base lg:text-lg max-w-xl mx-auto">We built Clacnez to be the most intuitive and affordable accounting solution on the market.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <!-- Card 1 -->
+        <div class="scroll-hidden-left why-card bg-gradient-to-br from-brand-50 to-purple-50 rounded-3xl p-8 lg:p-10 border border-brand-100/50" style="transition-delay: 200ms;">
+          <div class="w-16 h-16 rounded-2xl bg-white shadow-lg shadow-brand-500/10 flex items-center justify-center mb-6">
+            <iconify-icon icon="solar:hand-heart-linear" class="text-brand-500 text-3xl"></iconify-icon>
+          </div>
+          <h3 class="font-display font-800 text-2xl text-gray-900 mb-3">Super User Friendly</h3>
+          <p class="text-gray-500 leading-relaxed mb-6">No accounting degree required. Our intuitive interface was designed for business owners, not accountants. Get started in under 5 minutes.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/80 border border-brand-100/50 text-xs font-semibold text-brand-600">
+              <iconify-icon icon="solar:check-circle-bold" class="text-sm"></iconify-icon>
+              No learning curve
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/80 border border-brand-100/50 text-xs font-semibold text-brand-600">
+              <iconify-icon icon="solar:check-circle-bold" class="text-sm"></iconify-icon>
+              Drag & drop
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/80 border border-brand-100/50 text-xs font-semibold text-brand-600">
+              <iconify-icon icon="solar:check-circle-bold" class="text-sm"></iconify-icon>
+              Mobile ready
+            </span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="scroll-hidden-right why-card bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl p-8 lg:p-10 border border-emerald-100/50" style="transition-delay: 400ms;">
+          <div class="w-16 h-16 rounded-2xl bg-white shadow-lg shadow-emerald-500/10 flex items-center justify-center mb-6">
+            <iconify-icon icon="solar:tag-price-linear" class="text-emerald-500 text-3xl"></iconify-icon>
+          </div>
+          <h3 class="font-display font-800 text-2xl text-gray-900 mb-3">Unbeatable Price</h3>
+          <p class="text-gray-500 leading-relaxed mb-6">Just SGD 19/month for everything. No tiered pricing mind games, no per-user fees, no hidden charges. Period.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/80 border border-emerald-100/50 text-xs font-semibold text-emerald-600">
+              <iconify-icon icon="solar:check-circle-bold" class="text-sm"></iconify-icon>
+              No hidden fees
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/80 border border-emerald-100/50 text-xs font-semibold text-emerald-600">
+              <iconify-icon icon="solar:check-circle-bold" class="text-sm"></iconify-icon>
+              Unlimited users
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/80 border border-emerald-100/50 text-xs font-semibold text-emerald-600">
+              <iconify-icon icon="solar:check-circle-bold" class="text-sm"></iconify-icon>
+              80% cheaper
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section id="contact" class="py-20 lg:py-28 relative overflow-hidden">
+    <div class="gradient-cta rounded-[2rem] mx-4 lg:mx-8 relative overflow-hidden">
+      <!-- Decorative -->
+      <div class="absolute top-0 left-0 w-80 h-80 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3"></div>
+      <div class="absolute top-1/2 left-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+      <!-- Grid pattern -->
+      <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;40&quot; height=&quot;40&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cpath d=&quot;M0 0h40v40H0z&quot; fill=&quot;none&quot; stroke=&quot;white&quot; stroke-width=&quot;0.5&quot;/%3E%3C/svg%3E'); background-size: 40px 40px;"></div>
+
+      <div class="max-w-3xl mx-auto px-8 py-16 lg:py-20 text-center relative z-10">
+        <div class="scroll-hidden">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 mb-8">
+            <iconify-icon icon="solar:rocket-2-bold" class="text-white text-xs"></iconify-icon>
+            <span class="text-xs font-bold text-white/80 tracking-wide">GET STARTED TODAY</span>
+          </div>
+
+          <h2 class="font-display font-800 text-3xl sm:text-4xl lg:text-5xl text-white leading-tight tracking-tight mb-6">
+            Ready to Transform Your Financial Management?
+          </h2>
+
+          <p class="text-base lg:text-lg text-white/60 mb-10 max-w-lg mx-auto leading-relaxed">
+            Join leading global businesses using Clacnez to streamline their finances and make smarter decisions.
+          </p>
+
+          <button onclick="showToast('Redirecting to pricing...', 'success')" class="btn-white px-8 py-4 rounded-2xl text-sm font-bold tracking-wide inline-flex items-center gap-2.5 shadow-2xl shadow-black/10">
+            View Pricing Plans
+            <iconify-icon icon="solar:arrow-right-linear" class="text-base"></iconify-icon>
+          </button>
+
+          <p class="text-xs text-white/30 mt-6 flex items-center justify-center gap-4">
+            <span class="flex items-center gap-1"><iconify-icon icon="solar:check-circle-linear" class="text-sm"></iconify-icon> Free 30-day trial</span>
+            <span class="flex items-center gap-1"><iconify-icon icon="solar:check-circle-linear" class="text-sm"></iconify-icon> No credit card</span>
+            <span class="flex items-center gap-1"><iconify-icon icon="solar:check-circle-linear" class="text-sm"></iconify-icon> Cancel anytime</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 lg:gap-16 pb-12 border-b border-white/10">
+        <!-- Brand -->
+        <div class="col-span-2 md:col-span-1">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center">
+              <iconify-icon icon="solar:calculator-bold" class="text-white text-lg"></iconify-icon>
+            </div>
+            <span class="font-display font-800 text-xl tracking-tight">Clacnez</span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed max-w-xs">User-friendly cloud-based accounting software for modern businesses.</p>
+          <div class="flex gap-3 mt-5">
+            <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all">
+              <iconify-icon icon="simple-icons:x" class="text-gray-400 text-sm"></iconify-icon>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all">
+              <iconify-icon icon="simple-icons:linkedin" class="text-gray-400 text-sm"></iconify-icon>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all">
+              <iconify-icon icon="simple-icons:instagram" class="text-gray-400 text-sm"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product -->
+        <div>
+          <h4 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-5">Product</h4>
+          <ul class="space-y-3">
+            <li><a href="#about" class="footer-link text-sm text-gray-400">Features</a></li>
+            <li><a href="#pricing" class="footer-link text-sm text-gray-400">Pricing</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-5">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="#about" class="footer-link text-sm text-gray-400">About</a></li>
+            <li><a href="#contact" class="footer-link text-sm text-gray-400">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h4 class="text-xs font-bold text-gray-300 uppercase tracking-wider mb-5">Legal</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="footer-link text-sm text-gray-400">Privacy Policy</a></li>
+            <li><a href="#" class="footer-link text-sm text-gray-400">Terms & Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-gray-500">© 2025 Clacnez. All rights reserved.</p>
+        <p class="text-xs text-gray-600">Made with <iconify-icon icon="solar:heart-bold" class="text-brand-400 text-[10px] mx-0.5"></iconify-icon> for modern businesses</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    let mobileMenuOpen = false;
+    function toggleMobileMenu() {
+      mobileMenuOpen = !mobileMenuOpen;
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      if (mobileMenuOpen) {
+        menu.classList.add('open');
+        icon.setAttribute('icon', 'solar:close-circle-linear');
+      } else {
+        menu.classList.remove('open');
+        icon.setAttribute('icon', 'solar:hamburger-menu-linear');
+      }
+    }
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      if (scrollY > 20) {
+        navbar.classList.add('border-gray-200/60', 'shadow-sm');
+        navbar.classList.remove('border-transparent');
+      } else {
+        navbar.classList.remove('border-gray-200/60', 'shadow-sm');
+        navbar.classList.add('border-transparent');
+      }
+      lastScroll = scrollY;
+    });
+
+    // Scroll reveal with IntersectionObserver
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -80px 0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.style.transitionDelay || '0ms';
+          entry.target.classList.add('scroll-visible', 'scroll-visible-left', 'scroll-visible-right');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.scroll-hidden, .scroll-hidden-left, .scroll-hidden-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Toast notification system
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const colors = {
+        success: 'bg-emerald-500',
+        info: 'bg-brand-500',
+        error: 'bg-red-500'
+      };
+      const icons = {
+        success: 'solar:check-circle-bold',
+        info: 'solar:info-circle-bold',
+        error: 'solar:close-circle-bold'
+      };
+
+      toast.className = `toast flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-white shadow-xl shadow-gray-900/10 border border-gray-100 max-w-sm`;
+      toast.innerHTML = `
+        <div class="w-8 h-8 rounded-xl ${colors[type]} flex items-center justify-center flex-shrink-0">
+          <iconify-icon icon="${icons[type]}" class="text-white text-base"></iconify-icon>
+        </div>
+        <p class="text-sm font-medium text-gray-700 flex-1">${message}</p>
+        <button onclick="this.parentElement.remove()" class="text-gray-300 hover:text-gray-500 transition-colors flex-shrink-0">
+          <iconify-icon icon="solar:close-circle-linear" class="text-lg"></iconify-icon>
+        </button>
+      `;
+
+      container.appendChild(toast);
+
+      // Trigger animation
+      requestAnimationFrame(() => {
+        toast.classList.add('show');
+      });
+
+      // Auto remove
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
